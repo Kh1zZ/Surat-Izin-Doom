@@ -9,7 +9,7 @@ Generator surat izin sakit parodi dari **dr. Victor von Doom**, dokter fiktif di
 ## Fitur
 
 - **Formulir untuk HP dan desktop.** Isi nama, umur, pekerjaan, alamat, dan lama istirahat.
-- **Pilihan wilayah Indonesia berjenjang.** Pilih provinsi, kabupaten atau kota, kecamatan, lalu desa atau kelurahan. Ketik detail seperti nama jalan dan nomor rumah.
+- **Alamat yang bisa diketik langsung.** Isi provinsi, kabupaten atau kota, kecamatan, desa atau kelurahan, serta detail seperti jalan dan nomor rumah.
 - **JPEG siap dipratinjau.** Surat berukuran A4 (210 × 297 mm), memakai Times New Roman 12 pt saat font tersebut tersedia, dan memuat nomor surat acak serta tanggal zona waktu Jakarta.
 - **Pemrosesan lokal.** HTML, CSS, JavaScript, dan Canvas menghasilkan gambar di browser. Data formulir tidak dikirim ke server.
 
@@ -25,9 +25,9 @@ Buka [localhost:8000](http://localhost:8000), isi formulir, pilih **Buat surat**
 
 Jalankan pengujian dengan `node --test tests/letter.test.mjs`.
 
-## Data wilayah dan lisensi
-
-Wilayah Indonesia memakai snapshot [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah/tree/1d4becadb3264f6616475f941a4840877c8f3661/db) sesuai Kepmendagri 300.2.2-2430 Tahun 2025. Data disimpan di repo dan dimuat per provinsi. [Lisensi data wilayah](assets/wilayah/LICENSE.txt)
+## Lisensi
 
 Kode proyek menggunakan GPL-3.0. [Lisensi proyek](LICENSE)
+
+Font antarmuka disertakan sesuai SIL Open Font License. [Lisensi Barlow Condensed](assets/fonts/barlow-condensed-900-OFL.txt) · [Lisensi DM Sans](assets/fonts/dm-sans-400-800-OFL.txt)
 

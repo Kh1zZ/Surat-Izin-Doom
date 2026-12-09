@@ -11,6 +11,8 @@
   <meta property="og:title" content="Surat Izin Doom">
   <meta property="og:description" content="Surat izin parodi dari Klinik Castle Doom.">
   <title>Surat Izin Doom</title>
+  <link rel="preload" href="assets/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-400-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="assets/motion/motion.css">
   <script>
@@ -64,35 +66,25 @@
                     <div class="area-grid">
                       <div class="field">
                         <label for="province">Provinsi</label>
-                        <select id="province" name="province" aria-describedby="province-error" required disabled>
-                          <option value="">Pilih provinsi</option>
-                        </select>
+                        <input id="province" name="province" maxlength="80" autocomplete="off" aria-describedby="province-error" required>
                         <p class="field-error" id="province-error" hidden></p>
                       </div>
                       <div class="field">
                         <label for="regency">Kabupaten / kota</label>
-                        <select id="regency" name="regency" aria-describedby="regency-error" required disabled>
-                          <option value="">Pilih kabupaten / kota</option>
-                        </select>
+                        <input id="regency" name="regency" maxlength="80" autocomplete="off" aria-describedby="regency-error" required>
                         <p class="field-error" id="regency-error" hidden></p>
                       </div>
                       <div class="field">
                         <label for="district">Kecamatan</label>
-                        <select id="district" name="district" aria-describedby="district-error" required disabled>
-                          <option value="">Pilih kecamatan</option>
-                        </select>
+                        <input id="district" name="district" maxlength="80" autocomplete="off" aria-describedby="district-error" required>
                         <p class="field-error" id="district-error" hidden></p>
                       </div>
                       <div class="field">
                         <label for="village">Desa / kelurahan</label>
-                        <select id="village" name="village" aria-describedby="village-error" required disabled>
-                          <option value="">Pilih desa / kelurahan</option>
-                        </select>
+                        <input id="village" name="village" maxlength="80" autocomplete="off" aria-describedby="village-error" required>
                         <p class="field-error" id="village-error" hidden></p>
                       </div>
                     </div>
-                    <p class="area-status" id="areas-status" role="status"></p>
-                    <button type="button" id="retry-areas" class="open-link area-retry" hidden>Coba muat ulang</button>
                   </fieldset>
                   <label for="alamat">Jalan, nomor rumah, RT/RW</label>
                   <textarea id="alamat" name="address" autocomplete="off" rows="2" maxlength="220" aria-describedby="address-error" required></textarea>

@@ -1,5 +1,4 @@
 import { createLetterImage, drawLetter, validateLetter } from './letter.mjs';
-import { setupAreas } from './areas.mjs';
 
 const form = document.querySelector('#letter-form');
 const submit = form.querySelector('button[type="submit"]');
@@ -11,8 +10,7 @@ const actions = document.querySelector('#download-actions');
 const download = document.querySelector('#download');
 const openImage = document.querySelector('#open-image');
 const generateError = document.querySelector('#generate-error');
-const fields = [...form.querySelectorAll('input, textarea, select')];
-const readAreas = setupAreas(form);
+const fields = [...form.querySelectorAll('input, textarea')];
 
 let currentUrl;
 let currentImage;
@@ -51,11 +49,11 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (submit.disabled) return;
 
-  const { data, errors } = validateLetter({ ...Object.fromEntries(new FormData(form)), ...readAreas() });
+  const { data, errors } = validateLetter(Object.fromEntries(new FormData(form)));
   fields.forEach((field) => setFieldError(field, errors[field.name]));
-  if (Object.keys(errors).length) {
-    const firstInvalid = fields.find((field) => errors[field.name] && !field.disabled);
-    (firstInvalid ?? form.querySelector('#retry-areas:not([hidden])') ?? form.elements.province).focus();
+  const firstInvalid = fields.find((field) => errors[field.name]);
+  if (firstInvalid) {
+    firstInvalid.focus();
     return;
   }
 

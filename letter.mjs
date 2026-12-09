@@ -5,16 +5,14 @@ const PRACTICE = 'KLINIK CASTLE DOOM';
 const DOCTOR = 'dr. Victor von Doom';
 const FONT = '"Times New Roman", "Liberation Serif", serif';
 export const LETTER_FONT_SIZE = 12 * 25.4 * PAGE_WIDTH / (72 * 210);
-const REGION_FIELDS = {
-  province: 'provinsi',
-  regency: 'kabupaten atau kota',
-  district: 'kecamatan',
-  village: 'desa atau kelurahan',
-};
 const TEXT_FIELDS = {
   name: ['nama', 100],
   occupation: ['pekerjaan', 100],
   address: ['detail alamat', 220],
+  province: ['provinsi', 80],
+  regency: ['kabupaten atau kota', 80],
+  district: ['kecamatan', 80],
+  village: ['desa atau kelurahan', 80],
 };
 
 const jakartaDate = new Intl.DateTimeFormat('id-ID', {
@@ -47,10 +45,7 @@ export function validateLetter(values) {
     data[key] = value.replace(/\s+/g, ' ');
   }
 
-  for (const [key, label] of Object.entries(REGION_FIELDS)) {
-    if (!values[key]?.trim()) errors[key] = `Pilih ${label}.`;
-  }
-  data.address = [data.address, values.village, values.district, values.regency, values.province]
+  data.address = [data.address, data.village, data.district, data.regency, data.province]
     .filter(Boolean).join(', ');
 
   data.age = readInteger(values.age);
@@ -184,12 +179,22 @@ export function drawLetter(canvas, letter) {
   const fieldLines = fields.map(([, value]) => wrapText(value ?? '', right - valueStart, measure));
   const paragraphLines = paragraphs.map((paragraph) => wrapText(paragraph, right - left, measure));
   const lineCount = [...fieldLines, ...paragraphLines].reduce((count, lines) => count + lines.length, 0);
-  // Tighten leading for long addresses while keeping the type at 12 pt and the signature on the page.
-  const lineHeight = Math.min(22, Math.floor(395 / lineCount));
-  let y = 286;
+  const compact = lineCount * 16 > 395;
+  const detailsY = compact ? 306 : 330;
+  const fieldGap = compact ? 4 : 8;
+  const bodyGap = compact ? 8 : 16;
+  const paragraphGap = compact ? 8 : 12;
+  const signatureGap = compact ? 18 : 26;
+  const signatureHeight = 107;
+  const lastBaseline = compact ? 960 : 930;
+  const lineBudget = lastBaseline - detailsY - fields.length * fieldGap - bodyGap
+    - paragraphs.length * paragraphGap - signatureGap - signatureHeight;
+  // Keep the selected 12 pt font size even when a long address needs tighter spacing.
+  const lineHeight = Math.min(22, Math.floor(lineBudget / lineCount));
+  let y = compact ? 270 : 286;
   ctx.textAlign = 'left';
   ctx.fillText('Yang bertanda tangan di bawah ini menerangkan bahwa:', left, y);
-  y += 44;
+  y = detailsY;
   for (const [index, [label, value]] of fields.entries()) {
     ctx.fillText(label, left, y);
     ctx.fillText(':', colon, y);
@@ -202,26 +207,26 @@ export function drawLetter(canvas, letter) {
       ctx.fillText(line, valueStart, y);
       y += lineHeight;
     }
-    y += 8;
+    y += fieldGap;
   }
 
-  y += 16;
+  y += bodyGap;
   for (const lines of paragraphLines) {
     for (const line of lines) {
       ctx.fillText(line, left, y);
       y += lineHeight;
     }
-    y += 12;
+    y += paragraphGap;
   }
 
   const signX = 416;
-  const signY = Math.max(639, y + 26);
+  const signY = Math.max(639, y + signatureGap);
   ctx.fillText(`Doomstadt, ${letter?.date ?? '....................'}`, signX, signY);
   ctx.fillText('Pemeriksa', signX, signY + 22);
   drawSignature(ctx, signX, signY + 39);
   ctx.font = bold;
   ctx.fillText(DOCTOR, signX, signY + 103);
-  rule(ctx, signX, signY + 107, signX + ctx.measureText(DOCTOR).width, .7);
+  rule(ctx, signX, signY + signatureHeight, signX + ctx.measureText(DOCTOR).width, .7);
 }
 
 // 2100 × 2970 pixels at 100 pixels/cm maps to 210 × 297 mm.

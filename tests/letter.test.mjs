@@ -4,7 +4,7 @@ import { formatJakartaDate, LETTER_FONT_SIZE, setJpegPrintDensity, validateLette
 
 const valid = {
   name: '  Dewi  ', age: '0', occupation: 'Pelajar', address: 'Jl. Kenanga No. 2', days: '1',
-  province: 'DKI Jakarta', regency: 'Kota Adm. Jakarta Selatan', district: 'Jagakarsa', village: 'Cipedak',
+  province: '  DKI Jakarta ', regency: 'Kota Adm.  Jakarta Selatan', district: 'Jagakarsa', village: 'Cipedak',
 };
 
 test('requires all five values and accepts inclusive integer boundaries', () => {
@@ -17,6 +17,8 @@ test('requires all five values and accepts inclusive integer boundaries', () => 
   assert.deepEqual(validateLetter({ ...valid, age: '130' }).errors, {});
   assert.equal(Object.keys(validateLetter({}).errors).length, 9);
   assert.ok(validateLetter({ ...valid, village: '' }).errors.village);
+  assert.ok(validateLetter({ ...valid, province: ' '.repeat(3) }).errors.province);
+  assert.ok(validateLetter({ ...valid, district: 'a'.repeat(81) }).errors.district);
 });
 
 test('sets body text to 12 typographic points at A4 print size', () => {

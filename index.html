@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft" data-buttons="solid" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#0d1913">
+  <meta name="description" content="Buat surat izin parodi dari dr. Victor von Doom dan unduh hasilnya sebagai JPEG ukuran A4.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Surat Izin Doom">
+  <meta property="og:description" content="Surat izin parodi dari Klinik Castle Doom.">
+  <title>Surat Izin Doom</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script>
+    document.documentElement.classList.add('m-enter');
+    setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+  </script>
+  <script type="module" src="app.mjs"></script>
+  <script type="module" src="assets/moments/moments.js"></script>
+</head>
+<body>
+  <header class="masthead nav">
+    <div class="wrap masthead-inner">
+      <a class="skip-link" href="#nama">Lewati ke formulir</a>
+      <div class="identity">
+        <span class="emblem" aria-hidden="true"><span></span></span>
+        <span>Klinik Castle Doom</span>
+      </div>
+      <span class="location">Doomstadt, Latveria</span>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" data-enter aria-labelledby="title">
+      <div class="wrap">
+        <div class="intro hero-text">
+          <h1 id="title">Surat Izin <span>Doom</span></h1>
+          <p>Buat surat parodi dari dr. Victor von Doom. <strong>Khusus candaan, jangan dipakai sebagai surat izin sungguhan.</strong></p>
+        </div>
+        <div class="workspace app-frame">
+          <div class="form-panel" id="form-panel">
+            <h2>Data pasien</h2>
+            <form id="letter-form" novalidate>
+              <div class="fields">
+                <div class="field field-wide">
+                  <label for="nama">Nama</label>
+                  <input id="nama" name="name" autocomplete="off" maxlength="100" aria-describedby="name-error" required>
+                  <p class="field-error" id="name-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="umur">Umur (tahun)</label>
+                  <input id="umur" name="age" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="age-error" required>
+                  <p class="field-error" id="age-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="pekerjaan">Pekerjaan</label>
+                  <input id="pekerjaan" name="occupation" autocomplete="off" maxlength="100" aria-describedby="occupation-error" required>
+                  <p class="field-error" id="occupation-error" hidden></p>
+                </div>
+                <div class="field field-wide">
+                  <fieldset class="area-fieldset">
+                    <legend>Alamat</legend>
+                    <div class="area-grid">
+                      <div class="field">
+                        <label for="province">Provinsi</label>
+                        <select id="province" name="province" aria-describedby="province-error" required disabled>
+                          <option value="">Pilih provinsi</option>
+                        </select>
+                        <p class="field-error" id="province-error" hidden></p>
+                      </div>
+                      <div class="field">
+                        <label for="regency">Kabupaten / kota</label>
+                        <select id="regency" name="regency" aria-describedby="regency-error" required disabled>
+                          <option value="">Pilih kabupaten / kota</option>
+                        </select>
+                        <p class="field-error" id="regency-error" hidden></p>
+                      </div>
+                      <div class="field">
+                        <label for="district">Kecamatan</label>
+                        <select id="district" name="district" aria-describedby="district-error" required disabled>
+                          <option value="">Pilih kecamatan</option>
+                        </select>
+                        <p class="field-error" id="district-error" hidden></p>
+                      </div>
+                      <div class="field">
+                        <label for="village">Desa / kelurahan</label>
+                        <select id="village" name="village" aria-describedby="village-error" required disabled>
+                          <option value="">Pilih desa / kelurahan</option>
+                        </select>
+                        <p class="field-error" id="village-error" hidden></p>
+                      </div>
+                    </div>
+                    <p class="area-status" id="areas-status" role="status"></p>
+                    <button type="button" id="retry-areas" class="open-link area-retry" hidden>Coba muat ulang</button>
+                  </fieldset>
+                  <label for="alamat">Jalan, nomor rumah, RT/RW</label>
+                  <textarea id="alamat" name="address" autocomplete="off" rows="2" maxlength="220" aria-describedby="address-error" required></textarea>
+                  <p class="field-error" id="address-error" hidden></p>
+                </div>
+                <div class="field field-wide">
+                  <label for="durasi">Lama istirahat (hari)</label>
+                  <input id="durasi" name="days" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="days-error" required>
+                  <p class="field-error" id="days-error" hidden></p>
+                </div>
+              </div>
+              <button class="button button-primary" type="submit">Buat surat <span aria-hidden="true">→</span></button>
+              <p id="generate-error" class="field-error" role="alert" hidden></p>
+            </form>
+          </div>
+          <div class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-header">
+              <h2 id="preview-title" tabindex="-1">Pratinjau surat</h2>
+              <span class="format">A4 <span aria-hidden="true">/</span> JPEG</span>
+            </div>
+            <div class="preview-stage" id="preview-stage" data-visual data-moment="cursor-spotlight"
+              data-moment-opts='{"radius":270,"grid":false}'>
+              <canvas id="template" width="700" height="990" aria-label="Tata letak surat parodi Klinik Castle Doom"></canvas>
+            </div>
+            <p id="preview-status" class="preview-status" role="status">Isi data pasien untuk membuat surat.</p>
+            <div class="download-actions" id="download-actions" hidden>
+              <a class="button button-primary" id="download" download="surat-izin-doom.jpg">Unduh JPEG <span aria-hidden="true">↓</span></a>
+              <a class="open-link" id="open-image" target="_blank" rel="noopener">Buka JPEG</a>
+            </div>
+          </div>
+        </div>
+        <noscript><p>Aktifkan JavaScript untuk membuat surat.</p></noscript>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
